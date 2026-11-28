@@ -33,10 +33,9 @@
 .status.off i{background:var(--gold);box-shadow:none;animation:none}
 .status span{color:var(--mute);font-weight:600}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(63,224,138,0)}100%{box-shadow:0 0 0 0 rgba(63,224,138,0)}}
-.htext h1{font-size:clamp(40px,min(6.6vw,11.5svh),108px);line-height:1;filter:drop-shadow(0 8px 40px rgba(0,0,0,.7));transition:opacity .45s,transform .45s,filter .45s}
+.htext h1{font-size:clamp(40px,min(6.6vw,11.5svh),108px);line-height:1;transition:opacity .45s,transform .45s}
 .htext p.t{color:#efe9dc;font-size:clamp(15px,1.35vw,19px);max-width:50ch;margin:14px auto 0;text-shadow:0 2px 22px #000;transition:opacity .45s .06s,transform .45s .06s}
 .htext h1.swap,.htext p.t.swap{opacity:0;transform:translateY(18px)}
-.htext h1.swap{filter:blur(8px) drop-shadow(0 8px 40px rgba(0,0,0,.7))}
 .htext .row{margin-top:24px;justify-content:center;transition:opacity .5s,transform .5s}
 .pin:not([data-beat="3"]) .htext .row{opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden;height:0;margin:0}
 .skip{position:absolute;right:max(3vw,16px);bottom:26px;z-index:6;height:40px;padding:0 18px;border-radius:999px;font:700 13px var(--display);color:#efe9dc;cursor:pointer;border:1px solid var(--line2)}
@@ -49,6 +48,14 @@
 .load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;transition:opacity .5s}
 .load i{display:block;height:100%;width:0;background:var(--g-sun)}
 .ready .load{opacity:0}
+@media (hover:none),(pointer:coarse){
+  .grain{display:none}
+  .flash{mix-blend-mode:normal}
+  .pin .glass,.nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pin .glass{background:rgba(12,10,8,.78)}
+  .nav.solid{background:rgba(0,0,0,.92)}
+  .bg i{animation:none}
+}
 .hero.static{height:100svh}
 .hero.static .skip,.hero.static .cue,.hero.static .prog,.hero.static .load{display:none}
 @media (min-width:761px) and (max-height:760px){.htext p.t{font-size:15px;margin-top:10px}.htext .row{margin-top:16px}.status{margin-bottom:10px}}
@@ -235,7 +242,7 @@
 <main id="inicio">
   <section class="hero" id="hero" aria-label="Entrada da Stúdio Vibe">
     <div class="pin" id="pin" data-beat="0">
-      <img class="poster" id="poster" src="film/m/0001.webp" alt="" aria-hidden="true">
+      <img class="poster" id="poster" src="film/mj/0001.jpg" alt="" aria-hidden="true">
       <canvas id="film" role="img" aria-label="Filme: a câmera atravessa a fachada iluminada da Stúdio Vibe à noite, entra pelo salão dourado e chega à cadeira"></canvas>
       <div class="flash" id="flash" aria-hidden="true"></div>
       <div class="grade"></div>
@@ -416,7 +423,7 @@ const BEATS=[
   ["Volte a se sentir poderoso.","Do degradê à barba na navalha, você levanta da cadeira com outra postura."],
   ["Cada linha é intencional.","Degradê sem marcação, navalha no ponto e espelhos acesos. O detalhe é o nosso padrão."],
   ["Sua cadeira está esperando.","Escolha o visual, marque o horário e chegue só para sentar."]];
-const FILM={"d": {"n": 110, "cut": 0.826}, "m": {"n": 110, "cut": 0.862}};
+const FILM={"d":{"n":110,"cut":0.826,"dir":"d","ext":"webp"},"m":{"n":110,"cut":0.862,"dir":"mj","ext":"jpg"}};
 const hero=document.getElementById("hero"),pin=document.getElementById("pin"),title=document.getElementById("title"),lead=document.getElementById("lead"),cue=document.getElementById("cue"),prog=document.getElementById("prog");
 const film=document.getElementById("film"),fctx=film.getContext("2d"),poster=document.getElementById("poster"),flash=document.getElementById("flash"),bars=document.getElementById("bars"),loadi=document.getElementById("loadi");
 document.getElementById("skip").addEventListener("click",()=>{const el=document.getElementById("casa");goTo(el.getBoundingClientRect().top+scrollY-70,1.4)});
@@ -427,17 +434,18 @@ const pad=n=>String(n).padStart(4,"0");
 function pickSet(){return innerWidth/innerHeight<.85?"m":"d"}
 function loadSet(k){
   set=k;const F=FILM[k];frames=new Array(F.n);loaded=0;lastDrawn=-1;
-  poster.src=`film/${k}/${pad(staticHero?F.n:1)}.webp`;
+  poster.src=`film/${F.dir}/${pad(staticHero?F.n:1)}.${F.ext}`;
   const order=[];const seen=new Set();
   [16,8,4,2,1].forEach(st=>{for(let i=0;i<F.n;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
   if(!seen.has(F.n-1))order.push(F.n-1);
   let q=0,active=0;const MAXC=6;
   const next=()=>{while(active<MAXC&&q<order.length){const i=order[q++];active++;const im=new Image();im.decoding="async";
-    im.onload=()=>{frames[i]=im;loaded++;active--;loadi.style.width=(loaded/F.n*100).toFixed(1)+"%";if(loaded>4)pin.classList.add("ready");lastDrawn=-1;next()};
-    im.onerror=()=>{active--;next()};im.src=`film/${k}/${pad(i+1)}.webp`}};
+    im.onload=()=>{const ok=()=>{frames[i]=im;loaded++;active--;loadi.style.width=(loaded/F.n*100).toFixed(1)+"%";if(loaded>4)pin.classList.add("ready");lastDrawn=-1;next()};(im.decode?im.decode():Promise.resolve()).then(ok,ok)};
+    im.onerror=()=>{active--;next()};im.src=`film/${F.dir}/${pad(i+1)}.${F.ext}`}};
   next();
 }
-function fit(){const r=film.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=Math.round(r.width*d),H=Math.round(r.height*d);if(film.width!==W||film.height!==H){film.width=W;film.height=H;lastDrawn=-1}}
+const TOUCH=matchMedia("(hover:none),(pointer:coarse)").matches;
+function fit(){const r=film.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,TOUCH?1.5:2),W=Math.round(r.width*d),H=Math.round(r.height*d);if(film.width!==W||film.height!==H){film.width=W;film.height=H;lastDrawn=-1}}
 function nearest(i){if(frames[i])return i;for(let k=1;k<frames.length;k++){if(frames[i-k])return i-k;if(frames[i+k])return i+k}return -1}
 function draw(i){
   const j=nearest(i);if(j<0||j===lastDrawn)return;lastDrawn=j;const im=frames[j];
@@ -454,7 +462,7 @@ function heroFrame(dt){
   if(staticHero){fit();if(frames.length)draw(frames.length-1);return}
   const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
   const t=clamp(-r.top/span,0,1);
-  hp+=(t-hp)*(1-Math.exp(-dt*8));if(Math.abs(t-hp)<.0002)hp=t;
+  hp+=(t-hp)*(1-Math.exp(-dt*(TOUCH?16:8)));if(Math.abs(t-hp)<.0002)hp=t;
   fit();
   const n=frames.length;const fp=sm(0,.92,hp);draw(Math.min(n-1,Math.round(fp*(n-1))));
   const cut=FILM[set].cut;

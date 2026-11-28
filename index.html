@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Stúdio Vibe Barbearia | Luís Eduardo Magalhães</title>
+<meta name="description" content="Stúdio Vibe Barbearia em Luís Eduardo Magalhães (BA): degradê, barba na navalha e prótese capilar. Veja trabalhos reais, escolha seu estilo e agende pelo WhatsApp.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Stúdio Vibe Barbearia", "description": "Barbearia em Luís Eduardo Magalhães (BA): degradê, barba na navalha e prótese capilar com avaliação gratuita.", "telephone": "+55 77 99991-8260", "image": "thumb.jpg", "priceRange": "R$20 a R$130", "address": {"@type": "PostalAddress", "streetAddress": "Rua Paraíba, 2246", "addressLocality": "Luís Eduardo Magalhães", "addressRegion": "BA", "addressCountry": "BR", "postalCode": "47864-308"}, "geo": {"@type": "GeoCoordinates", "latitude": -12.07589, "longitude": -45.79905}, "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJU8hX6Ld3SpMRq90wG-J1Cmc", "sameAs": ["https://www.instagram.com/studiovibebarbearia/"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:30", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "13:00", "closes": "20:00"}]}</script>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="stylesheet" href="base.css">
+<style>
+/* ---------- abertura: filme do Higgsfield guiado pela rolagem ---------- */
+.hero{position:relative;height:520vh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+#film,.poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{object-fit:cover;transition:opacity .6s}
+.ready .poster{opacity:0}
+.grade{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(75% 60% at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 48%,rgba(0,0,0,.9) 100%)}
+.flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 55%,rgba(255,214,140,.55),rgba(247,187,74,.12) 60%,transparent 80%);mix-blend-mode:screen;opacity:0}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.06;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+.bars{position:absolute;inset:0;pointer-events:none}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:var(--bar,0px);background:#000;transition:height .2s linear}
+.bars::before{top:0}.bars::after{bottom:0}
+.htext{position:absolute;left:0;right:0;bottom:0;margin:0 auto;text-align:center;padding:0 max(5vw,18px) clamp(46px,8svh,84px);max-width:1180px}
+.status{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border-radius:999px;font:700 14px var(--display);margin-bottom:16px}
+.status i{width:9px;height:9px;border-radius:50%;background:#3fe08a;box-shadow:0 0 0 0 rgba(63,224,138,.7);animation:pulse 2s infinite}
+.status.off i{background:var(--gold);box-shadow:none;animation:none}
+.status span{color:var(--mute);font-weight:600}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(63,224,138,0)}100%{box-shadow:0 0 0 0 rgba(63,224,138,0)}}
+.htext h1{font-size:clamp(40px,min(6.6vw,11.5svh),108px);line-height:1;filter:drop-shadow(0 8px 40px rgba(0,0,0,.7));transition:opacity .45s,transform .45s,filter .45s}
+.htext p.t{color:#efe9dc;font-size:clamp(15px,1.35vw,19px);max-width:50ch;margin:14px auto 0;text-shadow:0 2px 22px #000;transition:opacity .45s .06s,transform .45s .06s}
+.htext h1.swap,.htext p.t.swap{opacity:0;transform:translateY(18px)}
+.htext h1.swap{filter:blur(8px) drop-shadow(0 8px 40px rgba(0,0,0,.7))}
+.htext .row{margin-top:24px;justify-content:center;transition:opacity .5s,transform .5s}
+.pin:not([data-beat="3"]) .htext .row{opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden;height:0;margin:0}
+.skip{position:absolute;right:max(3vw,16px);bottom:26px;z-index:6;height:40px;padding:0 18px;border-radius:999px;font:700 13px var(--display);color:#efe9dc;cursor:pointer;border:1px solid var(--line2)}
+.skip:hover{background:rgba(255,255,255,.14)}
+.skip:focus-visible{outline:2px solid var(--gold1)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.1)}
+.prog i{display:block;height:100%;background:var(--g-sun);transform-origin:left;transform:scaleX(0)}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:40px;padding:0 18px;border-radius:999px;font:700 13px var(--display);animation:bob 2.2s ease-in-out infinite;transition:opacity .4s;white-space:nowrap}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;transition:opacity .5s}
+.load i{display:block;height:100%;width:0;background:var(--g-sun)}
+.ready .load{opacity:0}
+.hero.static{height:100svh}
+.hero.static .skip,.hero.static .cue,.hero.static .prog,.hero.static .load{display:none}
+@media (min-width:761px) and (max-height:760px){.htext p.t{font-size:15px;margin-top:10px}.htext .row{margin-top:16px}.status{margin-bottom:10px}}
+
+/* ---------- a casa ---------- */
+.casa .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:var(--gap-head)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);perspective:1400px}
+.feat{border-radius:var(--r-lg);overflow:hidden;background:var(--glass2);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s;will-change:transform}
+.feat:hover{box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 60px -10px rgba(247,187,74,.25)}
+.feat figure{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative}
+.feat figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(17,14,10,.92))}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.feat:hover img{transform:scale(1.07)}
+.feat video.mv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.feat video.mv.on{opacity:1}
+.feat:hover video.mv{transform:scale(1.07)}
+.feat .tx{padding:6px 24px 26px;margin-top:-34px;position:relative;z-index:1}
+.feat h3{font-size:clamp(26px,2.4vw,34px)}
+.feat p{color:var(--mute);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:clamp(16px,2vw,26px)}
+.stat{border-radius:var(--r-lg);padding:clamp(20px,2.6vw,32px) clamp(18px,2.4vw,30px)}
+.stat b{display:block;font:800 clamp(38px,4.6vw,66px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--mute);margin-top:8px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- prova social ---------- */
+.proof .head{max-width:720px;margin-bottom:var(--gap-head)}
+.proof .head h2{font-size:clamp(32px,4.4vw,58px)}
+.proof .head .lead{margin-top:14px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.pcard{border-radius:var(--r-lg);padding:clamp(24px,3vw,42px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pcard .big{font:800 clamp(60px,7.4vw,104px)/1 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.pcard .stars{display:flex;gap:4px;margin:2px 0 6px}
+.pcard .stars svg{width:24px;height:24px;fill:url(#sg)}
+.pcard .what{font:700 clamp(18px,1.6vw,22px)/1.3 var(--display)}
+.pcard .sub{color:var(--mute);font-size:15.5px}
+.pcard .row{margin-top:18px}
+.ptags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:clamp(18px,2.4vw,28px)}
+.ptags b{font:700 14px var(--display);color:var(--mute);margin-right:6px}
+.ptags span{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--glass2);font-size:14.5px}
+.pfoot{margin-top:14px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.pcard .row .btn{width:100%}}
+/* ---------- vitrine 3D ---------- */
+.vit .head{max-width:680px;margin-bottom:var(--gap-head)}
+.vit .head .lead{margin-top:16px}
+.vbody{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);align-items:center}
+.stage{position:relative;height:520px;perspective:1500px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.card{position:absolute;width:var(--cw);height:calc(var(--cw)*1.34);left:calc(var(--cw)/-2);top:calc(var(--cw)*-.67);border-radius:26px;overflow:hidden;background:#1b1610;box-shadow:0 30px 60px -20px #000,0 0 0 1px rgba(255,233,168,.28);-webkit-box-reflect:below 10px linear-gradient(#0000 72%,#0004);backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 52%,rgba(0,0,0,.9));pointer-events:none}
+.card span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font:800 clamp(16px,1.5vw,20px)/1.1 var(--display);pointer-events:none}
+.floor{position:absolute;left:6%;right:6%;bottom:0;height:34%;background:radial-gradient(50% 50% at 50% 50%,rgba(247,187,74,.30),rgba(210,127,42,.14) 50%,transparent 72%);filter:blur(12px);pointer-events:none;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55;transform:scale(1.06)}}
+.info{padding:clamp(22px,2.6vw,34px);border-radius:var(--r-lg);display:grid;gap:14px;background:var(--glass2)}
+.info .tag{justify-self:start;height:30px;padding:0 14px;border-radius:999px;background:var(--g-gold);color:#1b1204;font:800 13px/30px var(--display)}
+.info h3{font-size:clamp(30px,3.2vw,46px)}
+.info p{color:#e2dccf;font-size:17px}
+.info dl{display:flex;gap:30px;margin:4px 0 2px}
+.info dt{color:var(--mute);font-size:13px}
+.info dd{margin:0;font:800 24px var(--display);font-variant-numeric:tabular-nums}
+.ctrls{display:flex;gap:10px;align-items:center;margin-top:6px}
+.rnd{all:unset;cursor:pointer;flex:none;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);display:grid;place-items:center;transition:background .2s,transform .2s}
+.rnd:hover{background:rgba(255,255,255,.16);transform:scale(1.06)}
+.rnd:focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+.rnd svg{width:18px;height:18px}
+
+/* ---------- prótese capilar ---------- */
+.pro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,4.6vw,72px);align-items:center;padding:clamp(18px,2.6vw,34px);border-radius:36px;background:var(--glass)}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#1b1610;max-height:640px;width:100%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--g-gold);box-shadow:0 0 20px rgba(247,187,74,.8)}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--g-gold);display:grid;place-items:center;color:#1b1204;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.cmp .knob svg{width:26px;height:26px}
+.cmp .tg{position:absolute;bottom:14px;height:34px;padding:0 16px;border-radius:999px;font:800 13px/34px var(--display)}
+.cmp .tg.l{left:14px}.cmp .tg.r{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.pro h2{font-size:clamp(32px,4.4vw,58px)}
+.pro ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:14px}
+.pro li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;color:#e7e1d4;font-size:17px;align-items:start}
+.pro li svg{width:28px;height:28px;margin-top:1px}
+
+/* ---------- convite ---------- */
+.band{position:relative;overflow:hidden;text-align:center;border-radius:40px;padding:clamp(44px,7vw,100px) max(5vw,20px);background:linear-gradient(135deg,rgba(247,187,74,.11),rgba(210,127,42,.04) 55%,rgba(255,233,168,.025)),#000;border:1px solid var(--line)}
+.band::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 55%,rgba(255,233,168,.1) 70%,transparent 85%);animation:spin 14s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.band>*{position:relative}
+.band h2{font-size:clamp(36px,5.4vw,72px);max-width:14ch;margin:0 auto}
+.band p{color:#ebe5d8;font-size:clamp(16px,1.5vw,20px);margin:18px auto 32px;max-width:46ch}
+.band .row{justify-content:center}
+
+/* ---------- localização ---------- */
+.loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,2.6vw,34px);align-items:stretch;margin-top:var(--gap-head)}
+.map{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:480px;background:#050505}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.55) brightness(.95) contrast(.95)}
+.map .topo{position:absolute;inset:0;width:100%;height:100%}
+.pc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px}
+.pc .stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pc .rings{position:absolute;left:50%;top:44px;width:0;height:0}
+.pc .rings i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(247,187,74,.55);opacity:0;animation:ring 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+.pc .rings i:nth-child(2){animation-delay:1.2s}.pc .rings i:nth-child(3){animation-delay:2.4s}
+@keyframes ring{0%{transform:scale(.12);opacity:.9}80%{opacity:0}100%{transform:scale(1);opacity:0}}
+.pc .mpin{width:64px;height:84px;filter:drop-shadow(0 12px 22px rgba(247,187,74,.35));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.pc b{font:800 clamp(24px,2.6vw,34px)/1.05 var(--display);letter-spacing:-.02em;margin-top:18px}
+.pc .a{color:var(--text);font-weight:700}
+.pc .b{color:var(--mute)}
+.pc .a,.pc .b{text-wrap:balance}
+.pc .btn{margin-top:18px}
+.det .row{flex-wrap:wrap}.det .row .btn{height:48px;padding:0 20px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.pc .rings i,.pc .mpin{animation:none}.pc .rings i:first-child{opacity:.35;transform:scale(.6)}}
+.det{border-radius:var(--r-lg);padding:clamp(22px,2.6vw,34px);display:grid;gap:22px;align-content:center;background:var(--glass2)}
+.det ul{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.det li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:center}
+.det .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(247,187,74,.26),rgba(210,127,42,.14));border:1px solid var(--line)}
+.det .ic svg{width:22px;height:22px}
+.det b{display:block;font:800 18px var(--display)}
+.det span{color:var(--mute);font-size:15px;text-wrap:balance}
+.det a{text-decoration:none}
+.det a:hover b{color:var(--gold1)}
+
+@media(max-width:1000px){
+  .casa .head,.vbody,.pro,.loc{grid-template-columns:minmax(0,1fr)}
+  .feats{display:flex;gap:14px;perspective:none;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:2px max(5vw,18px) 8px;scroll-padding:0 max(5vw,18px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .feats::-webkit-scrollbar{display:none}
+  .feat{flex:0 0 min(80vw,330px);scroll-snap-align:start;transform:none!important}
+  .js .feat.rv{opacity:1;transform:none}
+  .feat figure{aspect-ratio:4/3}
+  .feat .tx{padding:4px 20px 22px;margin-top:-30px}
+  .feat h3{font-size:27px}
+  .feat p{font-size:15.5px;line-height:1.5}
+  .feats+.fdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .fdots i{width:7px;height:7px;border-radius:99px;background:rgba(255,236,200,.22);transition:width .3s,background .3s}
+  .fdots i.on{width:22px;background:var(--gold)}
+  .pro .btn{display:flex;width:100%;max-width:360px;margin:0 auto}
+}
+.fdots{display:none}
+@media(max-width:760px){
+  .cue{display:none}
+  .hero{height:460vh}
+  .htext{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+  .htext h1{font-size:clamp(38px,11.6vw,64px)}
+  .htext p.t{font-size:15px}
+  .skip{bottom:auto;top:76px;right:12px;height:34px;padding:0 14px;font-size:12px}
+  .grade{background:
+    radial-gradient(90% 60% at 50% 40%,transparent 50%,rgba(0,0,0,.5) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 46%,rgba(0,0,0,.94) 100%)}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px;padding:4px 0;border-radius:var(--r-lg);background:var(--glass2);border:1px solid var(--line2)}
+  .stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:20px 8px 18px;border-radius:0;background:none;border:0;border-left:1px solid var(--line2);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .stat:first-child{border-left:0}
+  .stat::before{display:none}
+  .stat b{white-space:nowrap;font-size:clamp(28px,8.8vw,36px)}
+  .stat span{margin:0;font-size:13px;line-height:1.38;text-wrap:balance}
+  .det .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .det .row .btn{padding:0 12px}
+  .det .row .btn:first-child{grid-column:1/-1}
+  .map{min-height:340px}
+  .band{border-radius:30px}
+  .band .row{max-width:320px;margin:0 auto}
+  .band .row .btn{width:100%;margin:0}
+}
+@media(max-width:760px){.nav:not(.solid) .btn{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.cue,.status i,.floor,.band::before{animation:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Stúdio Vibe Barbearia, início"><img src="marca/logo.svg" alt="Stúdio Vibe Barbearia" width="118" height="54"></a>
+  <nav class="glass" aria-label="Principal">
+    <a href="#casa">A casa</a>
+    <a href="#vitrine">Cortes</a>
+    <a href="protese.html">Prótese</a>
+    <a href="agendar.html#valores">Valores</a>
+    <a href="#visite">Localização</a>
+  </nav>
+  <a class="btn gold sm" href="agendar.html">Agendar horário</a>
+</header>
+
+<main id="inicio">
+  <section class="hero" id="hero" aria-label="Entrada da Stúdio Vibe">
+    <div class="pin" id="pin" data-beat="0">
+      <img class="poster" id="poster" src="film/m/0001.webp" alt="" aria-hidden="true">
+      <canvas id="film" role="img" aria-label="Filme: a câmera atravessa a fachada iluminada da Stúdio Vibe à noite, entra pelo salão dourado e chega à cadeira"></canvas>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <div class="grade"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="load" id="load" aria-hidden="true"><i id="loadi"></i></div>
+      <div class="htext">
+        <div class="status glass" id="status"><i></i><b id="stA">Aberto agora</b><span id="stB"></span></div>
+        <h1 class="metal" id="title">Entre na Vibe.</h1>
+        <p class="t" id="lead">Barbearia em Luís Eduardo Magalhães desde 2017. Corte, barba e prótese capilar com hora marcada.</p>
+        <div class="row"><a class="btn gold" href="agendar.html">Agendar meu horário</a><a class="btn glass" href="#vitrine">Ver os cortes</a></div>
+      </div>
+      <button type="button" class="skip glass" id="skip">Pular abertura</button>
+      <div class="cue glass" id="cue">Role para entrar</div>
+      <div class="prog"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <section class="sec casa" id="casa">
+    <div class="wrap">
+      <div class="head rv">
+        <h2>Não é só corte. É como você <span class="grad">chega</span> onde for.</h2>
+        <p class="lead">Estilo, experiência e excelência: as três promessas que estão na nossa vitrine e que a gente cumpre a cada cadeira.</p>
+      </div>
+      <div class="feats">
+        <article class="feat gb glass rv tilt"><figure><img src="vit/degrade.webp" alt="Degradê baixo sem marcação" loading="lazy"></figure><div class="tx"><h3>Estilo</h3><p>Degradê sem marcação, tesoura e americano texturizado. Primeiro a gente escuta, depois corta.</p></div></article>
+        <article class="feat gb glass rv tilt"><figure><img src="vit/salao.webp" alt="Salão da Stúdio Vibe com espelhos iluminados" loading="lazy" style="object-position:50% 0"></figure><div class="tx"><h3>Experiência</h3><p>Espelhos acesos, cadeira confortável e hora marcada. Você chega, senta e não espera.</p></div></article>
+        <article class="feat gb glass rv tilt"><figure><img src="vit/barba.webp" alt="Barba desenhada na navalha" loading="lazy" style="object-position:50% 42%"><video class="mv" src="vit/barba.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure><div class="tx"><h3>Excelência</h3><p>Navalha no ponto, toalha quente e acabamento conferido no espelho, com você.</p></div></article>
+      </div>
+      <div class="fdots" id="fdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="stats">
+        <div class="stat gb glass rv"><b class="grad" data-from="1990" data-n="2017">2017</b><span>cuidando do visual de LEM</span></div>
+        <div class="stat gb glass rv"><b class="grad" data-n="30" data-suf="+">30+</b><span>serviços na agenda</span></div>
+        <div class="stat gb glass rv"><b class="grad" data-n="7" data-suf=" dias">7 dias</b><span>por semana com a cadeira aberta</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec vit" id="vitrine">
+    <div class="wrap">
+      <div class="head rv"><h2>Escolha o seu <span class="grad">próximo visual</span>.</h2><p class="lead">Gire a vitrine. Cada trabalho aqui saiu da nossa cadeira, e você reserva com ele já selecionado.</p></div>
+      <div class="vbody">
+        <div class="stage" id="stage" aria-label="Vitrine 3D de cortes. Arraste ou use as setas para girar." tabindex="0"><div class="floor"></div><div class="ring" id="ring"></div></div>
+        <div class="info gb glass" id="vinfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="protese">
+    <div class="wrap">
+      <div class="pro gb">
+        <div class="cmp" id="cmp" style="--x:50%">
+          <img src="vit/protese-antes.webp" alt="Cliente antes da prótese capilar" loading="lazy">
+          <img class="after" src="vit/protese-grisalha.webp" alt="O mesmo cliente com prótese capilar grisalha" loading="lazy">
+          <span class="bar"></span><span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+          <span class="tg l glass">Antes</span><span class="tg r glass">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+        </div>
+        <div>
+          <h2>Cabelo de volta.<br><span class="grad">Confiança também.</span></h2>
+          <ul>
+            <li><svg viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="ck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f7bb4a"/></linearGradient></defs><circle cx="14" cy="14" r="13" fill="rgba(247,187,74,.16)" stroke="url(#ck)"/><path d="M8.5 14.4l3.8 3.8 7.2-8" fill="none" stroke="url(#ck)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Acabamento natural, inclusive grisalho, para combinar com quem você é hoje.</li>
+            <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="rgba(247,187,74,.16)" stroke="url(#ck)"/><path d="M8.5 14.4l3.8 3.8 7.2-8" fill="none" stroke="url(#ck)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Avaliação gratuita e individual, com todas as dúvidas respondidas antes de decidir.</li>
+            <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="rgba(247,187,74,.16)" stroke="url(#ck)"/><path d="M8.5 14.4l3.8 3.8 7.2-8" fill="none" stroke="url(#ck)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Feito por quem é especialista no assunto, aqui em Luís Eduardo Magalhães.</li>
+          </ul>
+          <div class="row"><a class="btn gold" href="agendar.html#protese">Agendar avaliação gratuita</a><a class="btn glass" href="protese.html">Como funciona</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec proof" id="avaliacoes" style="padding-top:0">
+    <div class="wrap">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f7bb4a"/></linearGradient></defs></svg>
+      <div class="head rv"><h2>Nota <span class="grad">5,0</span> no Google.</h2><p class="lead">Clientes de Luís Eduardo Magalhães contam como foi sentar na nossa cadeira. Leia as avaliações ou deixe a sua.</p></div>
+      <div class="pgrid">
+        <div class="pcard gb glass rv">
+          <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+          <span class="big grad">5,0</span>
+          <span class="what">144 avaliações no Google</span>
+          <span class="sub">Stúdio Vibe Barbearia, Rua Paraíba, 2246</span>
+          <div class="row"><a class="btn gold" href="https://www.google.com/maps/place/?q=place_id:ChIJU8hX6Ld3SpMRq90wG-J1Cmc" target="_blank" rel="noopener">Ler avaliações</a><a class="btn glass" href="https://search.google.com/local/writereview?placeid=ChIJU8hX6Ld3SpMRq90wG-J1Cmc" target="_blank" rel="noopener">Avaliar a Vibe</a></div>
+        </div>
+        <div class="pcard gb glass rv">
+          <span class="sub">Instagram</span>
+          <span class="big grad">4,1 mil</span>
+          <span class="what">seguidores em @studiovibebarbearia</span>
+          <span class="sub">Cortes, barbas e prótese capilar, com trabalho novo toda semana.</span>
+          <div class="row"><a class="btn glass" href="https://www.instagram.com/studiovibebarbearia/" target="_blank" rel="noopener">Ver o Instagram</a></div>
+        </div>
+      </div>
+      <div class="ptags"><b>Citado nas avaliações:</b><span>Ambiente aconchegante e climatizado</span><span>Atendimento</span><span>Qualidade do corte</span><span>Café e cappuccino</span><span>Horário flexível</span></div>
+      <p class="pfoot">Números conferidos no Google e no Instagram em 28/11/2026.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <h2 class="metal">Agende em menos de um minuto.</h2>
+        <p>Escolha o estilo pelas fotos, marque dia e horário e confirme pelo WhatsApp.</p>
+        <div class="row"><a class="btn gold" href="agendar.html">Agendar horário</a><a class="btn glass" href="agendar.html#valores">Ver valores</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visite" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">Venha para a <span class="grad">Vibe</span>.</h2>
+      <div class="loc">
+        <div class="map gb" id="map"></div>
+        <div class="det gb">
+          <ul>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Rua Paraíba, 2246</b><span>Universitário, Luís Eduardo Magalhães, BA</span></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Todos os dias</b><span>7h30 às 12h e 13h às 20h</span></div></li>
+            <li><a href="https://wa.me/5577999918260" style="display:contents"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><b>(77) 99991-8260</b><span>WhatsApp para agendar e tirar dúvidas</span></div></a></li>
+            <li><a href="https://www.instagram.com/studiovibebarbearia/" style="display:contents"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#ffe9a8"/></svg></span><div><b>@studiovibebarbearia</b><span>Cortes novos toda semana</span></div></a></li>
+          </ul>
+          <div class="row"><a class="btn gold" id="route" href="#">Traçar rota</a><a class="btn glass" id="waze" href="#">Abrir no Waze</a><button class="btn glass" id="copy" type="button">Copiar endereço</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="g">
+      <img src="marca/logo.svg" alt="Stúdio Vibe Barbearia" width="170" height="78">
+      <nav aria-label="Rodapé"><a href="agendar.html">Agendar horário</a><a href="agendar.html#valores">Valores</a><a href="#vitrine">Cortes</a><a href="protese.html">Prótese capilar</a><a href="https://www.instagram.com/studiovibebarbearia/">Instagram</a></nav>
+    </div>
+    <div class="legal"><span>© Stúdio Vibe Barbearia</span><span>Fotos reais da casa, ajustadas para a web.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+document.documentElement.classList.add("js");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const {SHOW,SERV,byName,money,esc,MAPS,ROUTE,ADDR}=window.SV;
+const nav=document.getElementById("nav");
+let lenis=null;
+try{if(!reduce&&window.Lenis)lenis=new Lenis({duration:1.05,easing:t=>1-Math.pow(1-t,4),smoothWheel:true,wheelMultiplier:1.05,touchMultiplier:1.4})}catch(e){lenis=null}
+const goTo=(y,d)=>lenis?lenis.scrollTo(y,{duration:d||1.2}):scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(!id)return;e.preventDefault();if(id==="inicio"){goTo(0);return}const el=document.getElementById(id);if(!el)return;goTo(el.getBoundingClientRect().top+scrollY-70)});
+
+/* aberto agora? (horário de Luís Eduardo Magalhães) */
+(function(){
+  const p=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Bahia",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  const t=(+p.find(x=>x.type==="hour").value%24)*60+ +p.find(x=>x.type==="minute").value;
+  const st=document.getElementById("status"),a=document.getElementById("stA"),b=document.getElementById("stB");
+  if((t>=450&&t<720)||(t>=780&&t<1200)){a.textContent="Aberto agora";b.textContent="até "+(t<720?"12h":"20h")}
+  else{st.classList.add("off");a.textContent="Fechado agora";b.textContent=t<450?"abre às 7h30":t<780?"volta às 13h":"abre amanhã às 7h30"}
+})();
+
+/* cartões da casa: pontos que acompanham o deslize */
+(function(){const f=document.querySelector(".feats"),d=[...document.querySelectorAll("#fdots i")];if(!f||!d.length)return;
+  f.addEventListener("scroll",()=>{const c=f.children[0],w=c.offsetWidth+14,i=Math.min(d.length-1,Math.max(0,Math.round(f.scrollLeft/w)));d.forEach((x,k)=>x.classList.toggle("on",k===i))},{passive:true})})();
+
+/* cartão Excelência: o vídeo toca só quando aparece, some em fade ao fim e recomeça */
+(function(){const v=document.querySelector(".feat video.mv");if(!v)return;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  let vis=false,busy=false;
+  const go=()=>{if(!vis||busy)return;busy=true;v.currentTime=0;const p=v.play();
+    (p&&p.then?p:Promise.resolve()).then(()=>{v.classList.add("on");busy=false}).catch(()=>{busy=false})};
+  v.addEventListener("timeupdate",()=>{if(v.duration&&v.currentTime>v.duration-.7)v.classList.remove("on")});
+  v.addEventListener("ended",()=>{v.classList.remove("on");setTimeout(go,900)});
+  new IntersectionObserver(es=>{es.forEach(e=>{vis=e.isIntersecting&&e.intersectionRatio>=.5;
+    if(vis){if(v.paused)go()}else{v.pause();v.classList.remove("on")}})},{threshold:[0,.5]}).observe(v.closest(".feat"));
+})();
+
+/* ---------- abertura: filme guiado pela rolagem ---------- */
+const BEATS=[
+  ["Entre na Vibe.","Barbearia em Luís Eduardo Magalhães desde 2017. Corte, barba e prótese capilar com hora marcada."],
+  ["Volte a se sentir poderoso.","Do degradê à barba na navalha, você levanta da cadeira com outra postura."],
+  ["Cada linha é intencional.","Degradê sem marcação, navalha no ponto e espelhos acesos. O detalhe é o nosso padrão."],
+  ["Sua cadeira está esperando.","Escolha o visual, marque o horário e chegue só para sentar."]];
+const FILM={"d": {"n": 110, "cut": 0.826}, "m": {"n": 110, "cut": 0.862}};
+const hero=document.getElementById("hero"),pin=document.getElementById("pin"),title=document.getElementById("title"),lead=document.getElementById("lead"),cue=document.getElementById("cue"),prog=document.getElementById("prog");
+const film=document.getElementById("film"),fctx=film.getContext("2d"),poster=document.getElementById("poster"),flash=document.getElementById("flash"),bars=document.getElementById("bars"),loadi=document.getElementById("loadi");
+document.getElementById("skip").addEventListener("click",()=>{const el=document.getElementById("casa");goTo(el.getBoundingClientRect().top+scrollY-70,1.4)});
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const staticHero=reduce;
+let set=null,frames=[],loaded=0,lastDrawn=-1;
+const pad=n=>String(n).padStart(4,"0");
+function pickSet(){return innerWidth/innerHeight<.85?"m":"d"}
+function loadSet(k){
+  set=k;const F=FILM[k];frames=new Array(F.n);loaded=0;lastDrawn=-1;
+  poster.src=`film/${k}/${pad(staticHero?F.n:1)}.webp`;
+  const order=[];const seen=new Set();
+  [16,8,4,2,1].forEach(st=>{for(let i=0;i<F.n;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
+  if(!seen.has(F.n-1))order.push(F.n-1);
+  let q=0,active=0;const MAXC=6;
+  const next=()=>{while(active<MAXC&&q<order.length){const i=order[q++];active++;const im=new Image();im.decoding="async";
+    im.onload=()=>{frames[i]=im;loaded++;active--;loadi.style.width=(loaded/F.n*100).toFixed(1)+"%";if(loaded>4)pin.classList.add("ready");lastDrawn=-1;next()};
+    im.onerror=()=>{active--;next()};im.src=`film/${k}/${pad(i+1)}.webp`}};
+  next();
+}
+function fit(){const r=film.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=Math.round(r.width*d),H=Math.round(r.height*d);if(film.width!==W||film.height!==H){film.width=W;film.height=H;lastDrawn=-1}}
+function nearest(i){if(frames[i])return i;for(let k=1;k<frames.length;k++){if(frames[i-k])return i-k;if(frames[i+k])return i+k}return -1}
+function draw(i){
+  const j=nearest(i);if(j<0||j===lastDrawn)return;lastDrawn=j;const im=frames[j];
+  const W=film.width,H=film.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.02,w=im.naturalWidth*s,h=im.naturalHeight*s;
+  fctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+}
+let beat=-1;
+function setBeat(b){beat=b;pin.dataset.beat=b;title.classList.add("swap");lead.classList.add("swap");
+  setTimeout(()=>{title.textContent=BEATS[b][0];lead.textContent=BEATS[b][1];requestAnimationFrame(()=>{title.classList.remove("swap");lead.classList.remove("swap")})},staticHero?0:320)}
+if(staticHero){hero.classList.add("static");setBeat(3);loadSet(pickSet())}
+else{loadSet(pickSet());addEventListener("resize",()=>{const k=pickSet();if(k!==set)loadSet(k);fit()});fit()}
+let hp=0;
+function heroFrame(dt){
+  if(staticHero){fit();if(frames.length)draw(frames.length-1);return}
+  const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+  const t=clamp(-r.top/span,0,1);
+  hp+=(t-hp)*(1-Math.exp(-dt*8));if(Math.abs(t-hp)<.0002)hp=t;
+  fit();
+  const n=frames.length;const fp=sm(0,.92,hp);draw(Math.min(n-1,Math.round(fp*(n-1))));
+  const cut=FILM[set].cut;
+  flash.style.opacity=(Math.max(0,1-Math.abs(fp-cut)/.045)*.9).toFixed(3);
+  bars.style.setProperty("--bar",(sm(.0,.12,hp)*Math.min(innerHeight*.06,48)).toFixed(1)+"px");
+  const b=fp<.24?0:fp<.5?1:fp<cut?2:3;
+  if(b!==beat)setBeat(b);
+  cue.style.opacity=hp>.02?0:1;prog.style.transform=`scaleX(${hp.toFixed(4)})`;prog.parentNode.style.opacity=r.bottom>innerHeight-2?1:0;
+}
+setBeat(staticHero?3:0);
+
+/* ---------- entrada suave, contagem e inclinação 3D dos cartões ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("in");io.unobserve(el);
+  el.querySelectorAll("[data-n]").forEach(c=>{const to=+c.dataset.n,from=+(c.dataset.from||0),d=+(c.dataset.d||0),suf=c.dataset.suf||"",t0=performance.now();
+    (function tick(now){const k=clamp((now-t0)/1400,0,1),v=from+(to-from)*(1-Math.pow(1-k,3));c.textContent=(d?v.toFixed(d).replace(".",","):Math.round(v))+suf;if(k<1)requestAnimationFrame(tick)})(t0)})}),{threshold:.25});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+if(!reduce&&matchMedia("(hover:hover)").matches)document.querySelectorAll(".tilt").forEach(el=>{
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg) translateZ(10px)`});
+  el.addEventListener("pointerleave",()=>{el.style.transform=""})});
+
+/* ---------- vitrine 3D ---------- */
+const ring=document.getElementById("ring"),stage=document.getElementById("stage"),vinfo=document.getElementById("vinfo");
+const n=SHOW.length,step=360/n;
+ring.innerHTML=SHOW.map((s,i)=>`<div class="card" data-i="${i}"><img src="${s.img}" alt="${esc(s.alt)}" loading="lazy"><span>${esc(s.name)}</span></div>`).join("");
+const cards=[...ring.children];
+let ang=0,angT=0,active=-1,dragV=null,idle=0,R=300,hov=false;
+function layout(){
+  const w=stage.clientWidth,cw=Math.round(clamp(w*.4,190,320));
+  stage.style.setProperty("--cw",cw+"px");stage.style.height=Math.round(cw*1.34+(w<600?70:110))+"px";
+  R=Math.round(cw/2/Math.tan(Math.PI/n)*1.18);
+  cards.forEach((c,i)=>c.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`);
+}
+function info(i){
+  const s=SHOW[i],v=SERV[byName(s.svc)];
+  vinfo.innerHTML=`<span class="tag">${esc(s.cat)}</span><h3>${esc(s.name)}</h3><p>${esc(s.line)}</p>
+  <dl><div><dt>A partir de</dt><dd>${money(v.price)}</dd></div><div><dt>Tempo</dt><dd>${v.min} min</dd></div></dl>
+  <div class="ctrls"><button class="rnd" type="button" id="vPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><a class="btn gold" href="agendar.html#${s.id}">${s.id==="protese"?"Agendar avaliação":"Quero este visual"}</a><button class="rnd" type="button" id="vNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+  document.getElementById("vPrev").onclick=()=>go(-1);document.getElementById("vNext").onclick=()=>go(1);
+}
+function go(d){angT=Math.round(angT/step)*step-d*step;idle=-2.5}
+function ringFrame(dt){
+  if(!dragV&&!hov){idle+=dt;if(idle>0)angT-=dt*(reduce?9:18)}
+  ang+=(angT-ang)*(1-Math.exp(-dt*6));
+  ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;
+  let best=0,bv=-2;
+  cards.forEach((c,i)=>{const a=(i*step+ang)*Math.PI/180,f=Math.cos(a);c.style.opacity=(.25+.75*Math.max(0,f)**1.5).toFixed(3);c.style.filter=`brightness(${(.45+.55*Math.max(0,f)).toFixed(3)})`;if(f>bv){bv=f;best=i}});
+  if(best!==active){active=best;info(best)}
+}
+stage.addEventListener("pointerdown",e=>{dragV={x:e.clientX,a:angT,moved:0};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",e=>{if(!dragV)return;const dx=e.clientX-dragV.x;dragV.moved=Math.max(dragV.moved,Math.abs(dx));angT=dragV.a+dx*.25;idle=-2.5});
+const endDrag=e=>{if(!dragV)return;const moved=dragV.moved;dragV=null;if(moved<6){const c=document.elementFromPoint(e.clientX,e.clientY);const card=c&&c.closest(".card");if(card){const i=+card.dataset.i;const target=-i*step;angT=target+Math.round((angT-target)/360)*360;idle=-3;return}}angT=Math.round(angT/step)*step};
+stage.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hov=true});stage.addEventListener("pointerleave",()=>{hov=false;idle=-.8});
+stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",()=>{dragV=null});
+stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}if(e.key==="ArrowRight"){go(1);e.preventDefault()}});
+new ResizeObserver(layout).observe(stage);layout();
+
+/* ---------- antes e depois ---------- */
+const cmp=document.getElementById("cmp"),rng=cmp.querySelector("input");
+rng.addEventListener("input",()=>cmp.style.setProperty("--x",rng.value+"%"));
+
+/* ---------- mapa ---------- */
+document.getElementById("route").href=ROUTE;
+document.getElementById("waze").href="https://waze.com/ul?navigate=yes&q="+encodeURIComponent("Rua Paraíba 2246, Luís Eduardo Magalhães, BA");
+document.getElementById("waze").target="_blank";document.getElementById("waze").rel="noopener";
+const cpy=document.getElementById("copy");
+cpy.addEventListener("click",()=>{
+  const txt="Stúdio Vibe Barbearia, "+ADDR;
+  const done=()=>{cpy.textContent="Endereço copiado";setTimeout(()=>cpy.textContent="Copiar endereço",2200)};
+  const fb=()=>{try{const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();done()}catch(e){cpy.textContent="Copie: "+ADDR}};
+  try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+});
+const mapEl=document.getElementById("map");
+const hosted=!/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname)&&location.protocol.startsWith("http");
+if(hosted){mapEl.innerHTML=`<iframe title="Mapa da Stúdio Vibe no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent("Rua Paraíba, 2246, Luís Eduardo Magalhães - BA")}&output=embed"></iframe>`}
+else{
+  mapEl.innerHTML=`<svg class="topo" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="mg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#f7bb4a" stop-opacity=".16"/><stop offset="1" stop-color="#f7bb4a" stop-opacity="0"/></radialGradient></defs><rect width="800" height="560" fill="#050505"/><rect width="800" height="560" fill="url(#mg)"/><g fill="none" stroke="#2a2216" stroke-width="1.4">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="400" cy="250" rx="${70+k*58}" ry="${48+k*40}" transform="rotate(${-14+k*3} 400 250)"/>`).join("")}</g></svg>
+  <div class="pc"><div class="stack"><div class="rings"><i></i><i></i><i></i></div>
+    <svg class="mpin" viewBox="0 0 64 84" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f7bb4a"/><stop offset="1" stop-color="#d27f2a"/></linearGradient></defs><path d="M32 82C18 62 6 50 6 31a26 26 0 1 1 52 0c0 19-12 31-26 51z" fill="url(#pg)"/><circle cx="32" cy="31" r="10.5" fill="#050505"/></svg>
+    <b class="grad">Stúdio Vibe</b><span class="a">Rua Paraíba, 2246</span><span class="b">Universitário, Luís Eduardo Magalhães, BA</span>
+    <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener">Ver no Google Maps</a></div></div>`;
+}
+
+/* ---------- laço principal ---------- */
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(lenis)lenis.raf(now);
+  nav.classList.toggle("solid",scrollY>innerHeight*.5);
+  if(hero.getBoundingClientRect().bottom>0)heroFrame(dt);
+  const sr=stage.getBoundingClientRect();if(sr.bottom>-100&&sr.top<innerHeight+100)ringFrame(dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
